@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/astro-pages.yml'
+      - 'index.html'
       - 'site-src/**'
       - 'qoralis-engine/**'
       - 'climate-risk-observatory/*.html'
