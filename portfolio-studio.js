@@ -27,8 +27,29 @@ data.forEach(d=>{d.art=artwork(d);const art=d.el.querySelector(".project-art");i
 const reel=document.getElementById("studio-reel"),reelIndex=document.getElementById("studio-reel-index"),reelLabel=document.getElementById("studio-reel-label"),pause=document.getElementById("studio-reel-pause"),progress=document.getElementById("studio-reel-bar");
 const slides=data.slice(0,4).map((d,i)=>{const div=document.createElement("div");div.className="studio-slide"+(i===0?" is-active":"");const img=new Image();img.src=artwork(d,true);img.alt="";img.decoding="async";div.append(img);reel.append(div);return div});
 let current=0,timer=0,progressFrame=0,visible=true,localPaused=reduce.matches,globalPaused=!!window.portfolioMotion?.paused,scrolling=false,transitionTimer=0;
-function show(i){current=(i+slides.length)%slides.length;clearTimeout(transitionTimer);slides.forEach((s,j)=>{const leaving=s.classList.contains("is-active")&&j!==current;s.classList.toggle("is-leaving",leaving);s.classList.toggle("is-active",j===current)});transitionTimer=setTimeout(()=>slides.forEach(s=>s.classList.remove("is-leaving")),700);reelIndex.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");reelLabel.textContent=data[current].title+" / "+data[current].category;document.getElementById("top").style.setProperty("--hero-color",colors[current][0]);restart()}
-function canPlay(){return !localPaused&&!globalPaused&&!scrolling&&visible&&!document.hidden&&!body.classList.contains("studio-open")}function restart(){clearTimeout(timer);cancelAnimationFrame(progressFrame);progress.style.transition="none";progress.style.transform="scaleX(0)";if(!canPlay())return;progressFrame=requestAnimationFrame(()=>{progressFrame=requestAnimationFrame(()=>{if(!canPlay())return;progress.style.transition="transform 4200ms linear";progress.style.transform="scaleX(1)";timer=setTimeout(()=>{if(canPlay())show(current+1)},4200)})})}
+const achievementFrames=[
+ {value:"CPENT v2",label:"Offensive security",detail:"EC-Council · practical penetration testing"},
+ {value:"#30",label:"Global TryHackMe rank*",detail:"1,300+ rooms cleared · 110 badges"},
+ {value:"#1",label:"National TryHackMe rank*",detail:"Competitive security · MemphisCult"},
+ {value:"Top 200",label:"TCS HackQuest Season 10*",detail:"Competitive cybersecurity achievement"}
+];
+const hero=document.getElementById("top"),bragValue=document.getElementById("abx-brag-value"),bragLabel=document.getElementById("abx-brag-label"),bragDetail=document.getElementById("abx-brag-detail"),brag=document.getElementById("abx-brag");
+let bragAnimation=null,artAnimation=null,lastBrag=-1;
+function presentAchievement(index){
+ const entry=achievementFrames[index%achievementFrames.length];
+ if(!entry||!bragValue||!bragLabel||!bragDetail)return;
+ bragValue.textContent=entry.value;bragLabel.textContent=entry.label;bragDetail.textContent=entry.detail;
+ if(brag)brag.dataset.frame=String(index);
+ if(lastBrag!==index&&canPlay()&&brag?.animate){bragAnimation?.cancel();artAnimation?.cancel();
+ bragAnimation=brag.animate([{opacity:.45,transform:"translateY(7px)"},{opacity:1,transform:"translateY(0)"}],{duration:440,easing:"cubic-bezier(.2,.8,.2,1)"});
+ const img=slides[index]?.querySelector("img");if(img?.animate)artAnimation=img.animate([{transform:"scale(1.035)"},{transform:"scale(1)"}],{duration:850,easing:"cubic-bezier(.2,.8,.2,1)"});
+ }
+ lastBrag=index;
+}
+function settleReel(){bragAnimation?.cancel();artAnimation?.cancel();}
+
+function show(i){current=(i+slides.length)%slides.length;clearTimeout(transitionTimer);slides.forEach((s,j)=>{const leaving=s.classList.contains("is-active")&&j!==current;s.classList.toggle("is-leaving",leaving);s.classList.toggle("is-active",j===current)});transitionTimer=setTimeout(()=>slides.forEach(s=>s.classList.remove("is-leaving")),700);reelIndex.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");reelLabel.textContent=data[current].title+" / "+data[current].category;hero.style.setProperty("--hero-color",colors[current][0]);presentAchievement(current);restart()}
+function canPlay(){return !reduce.matches&&!localPaused&&!globalPaused&&!scrolling&&visible&&!document.hidden&&!body.classList.contains("studio-open")}function restart(){clearTimeout(timer);cancelAnimationFrame(progressFrame);progress.style.transition="none";progress.style.transform="scaleX(0)";if(!canPlay()){settleReel();return}progressFrame=requestAnimationFrame(()=>{progressFrame=requestAnimationFrame(()=>{if(!canPlay())return;progress.style.transition="transform 4800ms linear";progress.style.transform="scaleX(1)";timer=setTimeout(()=>{if(canPlay())show(current+1)},4800)})})}
 pause.addEventListener("click",()=>{localPaused=!localPaused;pause.textContent=localPaused?"▶":"Ⅱ";pause.setAttribute("aria-label",localPaused?"Play project reel":"Pause project reel");pause.setAttribute("aria-pressed",String(!localPaused));restart()});
 document.getElementById("studio-reel-prev").addEventListener("click",()=>show(current-1));document.getElementById("studio-reel-next").addEventListener("click",()=>show(current+1));
 if("IntersectionObserver"in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;restart()},{threshold:.1}).observe(document.getElementById("top"));
