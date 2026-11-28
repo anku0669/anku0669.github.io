@@ -6,7 +6,7 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)");let userPaused=fals
 try{userPaused=localStorage.getItem("portfolio.motion")==="off"}catch(e){}
 const paused=()=>userPaused||reduced.matches;
 const motion=$("global-motion");
-function syncMotion(){root.classList.toggle("motion-paused",paused());if(motion){motion.textContent=paused()?"Play effects":"Pause effects";motion.setAttribute("aria-pressed",String(paused()));motion.disabled=reduced.matches;}reelSchedule();}
+function syncMotion(){updateReelPause();if(paused())phaseAnimation?.cancel();root.classList.toggle("motion-paused",paused());if(motion){motion.textContent=paused()?"Play effects":"Pause effects";motion.setAttribute("aria-pressed",String(paused()));motion.disabled=reduced.matches;}reelSchedule();}
 motion?.addEventListener("click",()=>{userPaused=!userPaused;try{localStorage.setItem("portfolio.motion",userPaused?"off":"on")}catch(e){}syncMotion()});
 reduced.addEventListener?.("change",syncMotion);
 for(const b of $$("[data-print]"))b.addEventListener("click",()=>window.print());
@@ -47,5 +47,5 @@ if("IntersectionObserver" in window){if(hero&&slides.length)new IntersectionObse
 const navLinks=$$(".navlinks a"),navSections=navLinks.map(a=>$(a.hash.slice(1))).filter(Boolean),bar=document.querySelector(".progress");let scrollFrame=0,lastCurrent="";
 function updateScroll(){scrollFrame=0;const range=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.transform="scaleX("+(range>0?Math.max(0,Math.min(1,scrollY/range)):0)+")";let id="";for(const s of navSections){if(s.getBoundingClientRect().top<=105)id=s.id}if(id!==lastCurrent){lastCurrent=id;navLinks.forEach(a=>a.setAttribute("aria-current",String(a.hash==="#"+id)))}}
 function onScroll(){if(!scrolling){scrolling=true;reelSchedule()}clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{scrolling=false;reelSchedule()},160);if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll)}addEventListener("scroll",onScroll,{passive:true});document.addEventListener("visibilitychange",reelSchedule);
-if(motion)motion.addEventListener("click",()=>{updateReelPause();if(paused())phaseAnimation?.cancel()});reduced.addEventListener?.("change",updateReelPause);syncMotion();updateReelPause();if(slides.length)showSlide(0,false);updateScroll();
+syncMotion();if(slides.length)showSlide(0,false);updateScroll();
 })();
