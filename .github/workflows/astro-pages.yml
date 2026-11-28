@@ -5,8 +5,10 @@ on:
     paths:
       - '.github/workflows/astro-pages.yml'
       - 'index.html'
-      - 'portfolio-nexus.js'
-      - 'portfolio-velocity.js'
+      - 'portfolio.css'
+      - 'portfolio.js'
+      - 'resume.html'
+      - 'tests/portfolio-smoke.cjs'
       - 'site-src/**'
       - 'qoralis-engine/**'
       - 'climate-risk-observatory/*.html'
@@ -39,12 +41,18 @@ jobs:
         run: npm install --prefix site-src --no-audit --no-fund
       - name: Validate browser-side JavaScript
         run: |
-          node --check portfolio-nexus.js
-          node --check portfolio-velocity.js
+          node --check portfolio.js
+          node --check tests/portfolio-smoke.cjs
           node --check climate-risk-observatory/assets/js/command-center.js
           node --check climate-risk-observatory/assets/js/site.js
           node --check climate-risk-observatory/assets/js/studio.js
           node --check climate-risk-observatory/assets/js/simulator.js
+      - name: Install portfolio browser test tools
+        run: |
+          npm install --prefix /tmp/portfolio-test --no-save --no-package-lock playwright
+          /tmp/portfolio-test/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run portfolio browser smoke tests
+        run: NODE_PATH=/tmp/portfolio-test/node_modules node tests/portfolio-smoke.cjs
       - name: Build static site
         run: npm run build --prefix site-src
       - name: Sync generated homepage for branch-publishing fallback
@@ -67,8 +75,12 @@ jobs:
           mkdir -p _site
           rsync -a --exclude='.git' --exclude='.github' --exclude='site-src' --exclude='_site' --exclude='node_modules' ./ _site/
           cp -a site-src/dist/. _site/
+          cp index.html portfolio.css portfolio.js resume.html _site/
           test -f _site/.nojekyll
-          test -f _site/portfolio-velocity.js
+          test -f _site/index.html
+          test -f _site/portfolio.css
+          test -f _site/portfolio.js
+          test -f _site/resume.html
           test -f _site/climate-risk-observatory/index.html
           test -f _site/climate-risk-observatory/studio.html
           test -f _site/climate-risk-observatory/command-center.html
