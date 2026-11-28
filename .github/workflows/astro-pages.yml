@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/astro-pages.yml'
       - 'index.html'
+      - 'portfolio-nexus.js'
       - 'site-src/**'
       - 'qoralis-engine/**'
       - 'climate-risk-observatory/*.html'
@@ -37,6 +38,7 @@ jobs:
         run: npm install --prefix site-src --no-audit --no-fund
       - name: Validate browser-side JavaScript
         run: |
+          node --check portfolio-nexus.js
           node --check climate-risk-observatory/assets/js/command-center.js
           node --check climate-risk-observatory/assets/js/site.js
           node --check climate-risk-observatory/assets/js/studio.js
