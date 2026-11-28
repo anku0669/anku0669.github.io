@@ -6,6 +6,7 @@ on:
       - '.github/workflows/astro-pages.yml'
       - 'index.html'
       - 'portfolio-nexus.js'
+      - 'portfolio-velocity.js'
       - 'site-src/**'
       - 'qoralis-engine/**'
       - 'climate-risk-observatory/*.html'
@@ -39,6 +40,7 @@ jobs:
       - name: Validate browser-side JavaScript
         run: |
           node --check portfolio-nexus.js
+          node --check portfolio-velocity.js
           node --check climate-risk-observatory/assets/js/command-center.js
           node --check climate-risk-observatory/assets/js/site.js
           node --check climate-risk-observatory/assets/js/studio.js
@@ -66,6 +68,7 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='site-src' --exclude='_site' --exclude='node_modules' ./ _site/
           cp -a site-src/dist/. _site/
           test -f _site/.nojekyll
+          test -f _site/portfolio-velocity.js
           test -f _site/climate-risk-observatory/index.html
           test -f _site/climate-risk-observatory/studio.html
           test -f _site/climate-risk-observatory/command-center.html
