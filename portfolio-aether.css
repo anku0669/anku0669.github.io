@@ -99,3 +99,34 @@ html[data-style=night] #credentials .cert-card[data-cert-category="Programming"]
 @media(max-width:580px){#credentials .cert-grid,.cert-tools{grid-template-columns:1fr}#credentials .cert-directory{padding:15px;border-radius:14px}#credentials .cert-card{min-height:145px}#credentials .cert-pagination{flex-wrap:wrap}#credentials .cert-summary .btn{width:100%;justify-content:center}#credentials .cert-filter{padding:8px 10px}#credentials .cert-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.aether-enter,.cert-pop,.cert-card,.cert-filter{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
 @media print{#nexus-atmosphere,#ambient-field,.cert-tools,.cert-filters,.cert-pagination,.cert-empty,.cert-count{display:none!important}#credentials .cert-directory{background:#fff!important;border:0;padding:0;box-shadow:none}#credentials .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#credentials .cert-card,#credentials .cert-card[hidden]{display:flex!important;background:#fff!important;box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid;min-height:0;opacity:1!important;transform:none!important}#credentials .cert-card h3,#credentials .cert-card p,#credentials .cert-source,#credentials .cert-type,#credentials .cert-seal{color:#111!important}#experience{background:#fff!important;color:#111!important;--ink:#111;--muted:#333;--lime:#314f77} .aether-enter{opacity:1!important;transform:none!important}}
+
+/* AETHER PERFORMANCE / native scroll and compositing budget */
+html{scroll-behavior:auto;overscroll-behavior-y:auto}
+body{overflow-x:clip}
+.nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#10172bf5}
+.ambient-light:before,.ambient-light:after{animation:none!important;filter:none!important;will-change:auto!important}
+html.nexus-gpu .ambient-light{display:none}
+.hero-credentials span,.motion-control{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.model-stage.gpu-ready canvas.gpu-core,.project .art-svg{filter:none!important}
+.project-art:before{display:none}
+#credentials .cert-card{box-shadow:0 3px 10px #1525420a}
+#credentials .cert-card:hover{box-shadow:0 6px 16px #15254218}
+#credentials .cert-directory,.nexus-atlas,.velocity-shell{box-shadow:none}
+#credentials .cert-card:after{box-shadow:none}
+.reveal,.aether-enter{transition-duration:.28s!important;transition-delay:0ms!important}
+.motion .reveal:not(.shown),.aether-motion:not(.motion-paused) .aether-enter{transform:translateY(6px)}
+/* Never leave long sections invisible if a fast scroll jumps past a reveal. */
+.motion .reveal:not(.shown),.aether-motion:not(.motion-paused) .aether-enter:not(.aether-in){opacity:1}
+.motion .reveal.shown,.aether-motion:not(.motion-paused) .aether-enter.aether-in{transform:none}
+.aether-motion:not(.motion-paused) .cert-card.cert-pop{animation-duration:.22s;animation-delay:0ms}
+html.is-scrolling .ticker-track,html.is-scrolling .radar-spin,html.is-scrolling .pulse{animation-play-state:paused!important}
+html.is-scrolling .reveal,html.is-scrolling .aether-enter,html.is-scrolling .cert-card{transition:none!important;animation:none!important;opacity:1!important;transform:none!important}
+html.is-scrolling .project .art-svg{transform:none!important;transition:none!important}
+html.is-scrolling .quick-card,html.is-scrolling .expert,html.is-scrolling .research-item{transition:none!important}
+#credentials .cert-grid{overflow-anchor:none}
+#credentials .cert-pagination{overflow-anchor:auto}
+#credentials .cert-sort{min-width:160px}
+canvas{touch-action:pan-y}
+@media(max-width:760px){.nav .wrap{flex-wrap:wrap;gap:6px 10px;padding-top:7px;padding-bottom:7px}.nav .navlinks{display:flex!important;order:3;width:100%;max-width:100%;overflow-x:auto;white-space:nowrap;gap:18px;scrollbar-width:none;justify-content:flex-start;align-items:center;min-height:30px}.nav .navlinks::-webkit-scrollbar{display:none}.nav .navlinks a{flex:none;font-size:12px;padding:5px 0}.nav .nav-end{margin-left:auto}.section{padding:45px 0}.hero .wrap{min-height:0}.hero-copy{padding-top:35px}.project .art-svg{transform:none!important}.ambient-light{display:none}.cert-card:hover,.project:hover,.quick-card:hover{transform:none!important}html{scroll-padding-top:105px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal,.aether-enter,.cert-card{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
+@media print{.nav,.motion-control{display:none!important}.reveal,.aether-enter{opacity:1!important;transform:none!important}}
