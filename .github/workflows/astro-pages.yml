@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/astro-pages.yml'
       - 'index.html'
+      - 'space-theme.css'
+      - 'space-effects.js'
+      - 'space-stars.svg'
       - 'writeups/**'
       - 'portfolio-nexus.js'
       - 'portfolio-velocity.js'
