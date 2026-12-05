@@ -16,7 +16,7 @@ body.space-portfolio,body.space-fieldnotes{isolation:isolate;position:relative;b
 .space-portfolio .hero:before{background:linear-gradient(90deg,#05071150,transparent 73%);mask-image:none}
 .space-portfolio .hero h1 span,.space-portfolio .section-head h2 em,.space-portfolio .contact h2 em{color:#b4ccff}
 .space-portfolio .hero .lede{color:#b6c3d8}
-.space-portfolio .hero-scene canvas{mask-image:radial-gradient(ellipse at 50% 49%,#000 59%,#000e 68%,transparent 99%)}
+.space-portfolio .hero-scene canvas{mask-image:none;-webkit-mask-image:none;background:transparent}
 .space-portfolio .hero-scene:before{box-shadow:0 0 48px #568ee54a,0 0 100px #456bc32b}
 .space-portfolio .scene-note{z-index:2;color:#9eb2d2}
 .space-portfolio .hero-top,.space-portfolio .hero-bottom{border-color:#9cb9e925}
@@ -114,7 +114,7 @@ html.motion-off .space-backdrop canvas{display:none}html.motion-off .space-field
 .space-portfolio .hero{background:linear-gradient(90deg,#030612a8 0%,#080c1730 52%,transparent 80%);min-height:min(970px,calc(100svh - 76px))}
 .space-portfolio .hero:before{background:linear-gradient(90deg,#04061138,transparent 65%)}
 .space-portfolio .hero h1{font-size:clamp(60px,8.1vw,144px)}
-.space-portfolio .hero-scene canvas{mask-image:radial-gradient(ellipse at 50% 49%,#000 58%,#000d 67%,transparent 96%)}
+.space-portfolio .hero-scene canvas{mask-image:none;-webkit-mask-image:none;background:transparent}
 .space-portfolio .hero-top{flex-wrap:wrap;gap:13px}
 .space-portfolio .hero-top .flight-toggle{margin-left:auto}
 .flight-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#111b30d9;color:#d4e5ff;border:1px solid #80aaf68c;border-radius:99px;padding:8px 14px;min-height:38px;cursor:pointer;font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;box-shadow:0 0 20px #7296ff1f;transition:background .2s,box-shadow .2s,border-color .2s}
@@ -186,3 +186,11 @@ html.space-economy .space-fieldnotes .entry:after,html.space-economy .space-port
 @media(pointer:coarse){.space-fieldnotes .entry:hover,.space-portfolio .project:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.space-portfolio .hero-scene canvas,.space-portfolio .hero-scene:before,.space-fieldnotes .entry,.space-portfolio .project,.flight-toggle,.space-fieldnotes .btn,.space-portfolio .button{transition:none!important}}
 html.motion-off .space-portfolio .hero-scene canvas,html.motion-off .space-portfolio .hero-scene:before,html.motion-off .space-portfolio .project,html.motion-off .space-fieldnotes .entry{transition:none!important;transform:none!important}
+
+/* Seamless Earth compositing: the shared Deep Field is the only space background. */
+.space-portfolio .hero-scene{background:transparent;overflow:visible}
+.space-portfolio .hero-scene canvas{background:transparent;mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none;isolation:auto}
+.space-portfolio .hero-scene:before{inset:auto;left:50%;top:48.75%;width:82%;max-width:calc(.82 * 650px);height:auto;aspect-ratio:1;transform:translate(-50%,-50%);box-shadow:0 0 30px #6ba5ff35,0 0 60px #3c73d51a}
+.space-portfolio .scene-note{right:10px;bottom:10px;color:#b1c4e2;text-shadow:0 2px 8px #040711}
+@media(max-width:760px){.space-portfolio .hero-scene:before{width:min(82%,344px)}}
+@media(max-width:450px){.space-portfolio .hero-scene:before{width:min(82%,287px)}}
