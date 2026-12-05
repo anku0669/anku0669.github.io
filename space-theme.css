@@ -170,3 +170,19 @@ html.space-publication[data-theme=light] .orbit-track,html.space-publication[dat
 @media(prefers-reduced-motion:reduce){.orbit-track,.orbit-center,.space-fieldnotes .entry.space-enter{animation:none!important}.flight-toggle{display:none}}
 html.motion-off .orbit-track,html.motion-off .orbit-center,html.motion-off .space-fieldnotes .entry.space-enter{animation:none!important}
 @media print{.flight-toggle{display:none!important}.space-fieldnotes .entry{box-shadow:none!important}}
+
+/* DEEP FIELD / smooth motion pass */
+.space-backdrop .nebula-canvas{image-rendering:auto}
+.space-portfolio .hero-scene canvas{transition:opacity .55s cubic-bezier(.2,.75,.25,1)}
+.space-portfolio .hero-scene:before{transition:opacity .55s cubic-bezier(.2,.75,.25,1)}
+.space-fieldnotes .entry,.space-portfolio .project{transition:transform .32s cubic-bezier(.2,.75,.25,1),border-color .28s ease,box-shadow .32s ease}
+.space-fieldnotes .entry:hover,.space-portfolio .project:hover{transform:translateY(-2px)}
+.space-fieldnotes .entry.space-enter{animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.75,.22,1)}
+.space-fieldnotes .entry:after,.space-portfolio .project:after,.space-portfolio .expert:after,.space-portfolio .cert-card:after{transition:opacity .3s ease}
+.flight-toggle,.space-fieldnotes .btn,.space-portfolio .button{transition:background .25s ease,border-color .25s ease,color .25s ease,box-shadow .3s ease}
+html.space-economy .space-fieldnotes .entry:hover,html.space-economy .space-portfolio .project:hover{box-shadow:0 10px 22px #0004}
+html.space-economy .space-portfolio .nav,html.space-economy .space-fieldnotes .nav{backdrop-filter:none}
+html.space-economy .space-fieldnotes .entry:after,html.space-economy .space-portfolio .project:after{display:none}
+@media(pointer:coarse){.space-fieldnotes .entry:hover,.space-portfolio .project:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.space-portfolio .hero-scene canvas,.space-portfolio .hero-scene:before,.space-fieldnotes .entry,.space-portfolio .project,.flight-toggle,.space-fieldnotes .btn,.space-portfolio .button{transition:none!important}}
+html.motion-off .space-portfolio .hero-scene canvas,html.motion-off .space-portfolio .hero-scene:before,html.motion-off .space-portfolio .project,html.motion-off .space-fieldnotes .entry{transition:none!important;transform:none!important}
