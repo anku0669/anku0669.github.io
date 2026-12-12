@@ -44,3 +44,8 @@ html.space-publication[data-theme=light] body.space-fieldnotes{background:#f4f1e
 @media(max-width:760px){.gotham-archives,.space-fieldnotes .entries{grid-template-columns:1fr}.space-portfolio .hero{min-height:0}.space-portfolio .hero-scene{min-height:300px}.space-portfolio .navlinks.open{display:flex;flex-direction:column;align-items:flex-start}.space-portfolio .navlinks a{padding:6px 0}}
 @media(prefers-reduced-motion:reduce){.gotham-art *,.gotham-archive{animation:none!important;transition:none!important}}html.motion-off .gotham-art *{animation:none!important}
 @media print{.space-backdrop,.gotham-art{display:none!important}}
+
+/* Keep the publication's existing light-mode toggle readable. */
+html.space-publication[data-theme=light]{background:#f4f1e7;--bg:#f4f1e7;--ink:#202024;--muted:#5c5d61;--line:#d8d4c8;--card:#fffdf7;--accent:#765400;--soft:#eee5cf}
+html.space-publication[data-theme=light] body.space-fieldnotes{--bg:#f4f1e7;--ink:#202024;--muted:#5c5d61;--line:#d8d4c8;--card:#fffdf7;--accent:#765400;--soft:#eee5cf}
+@media(max-width:480px){.space-fieldnotes .nav .wrap{flex-wrap:wrap;padding-block:8px}.space-fieldnotes .nav .actions{gap:5px}.space-fieldnotes .nav .btn{font-size:11px;padding:6px 9px;min-height:36px}}
