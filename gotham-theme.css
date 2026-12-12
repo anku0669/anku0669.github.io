@@ -1,0 +1,46 @@
+/* GOTHAM — shared portfolio and publication theme */
+:root{color-scheme:dark}
+html{background:#08090b}
+body.space-portfolio,body.space-fieldnotes{--bg:#08090b;--panel:#111318;--panel2:#191c21;--ink:#f1f0eb;--muted:#a5a6ad;--line:#303238;--accent:#f1c94b;--cyan:#d1d1d6;--max:1760px;isolation:isolate;background:#08090b}
+.space-backdrop{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 12%,#b6b6b010,transparent 50%),linear-gradient(145deg,#121419,#07080a 70%)}
+.space-backdrop:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 22px,#c9ced005 23px,transparent 24px 45px);opacity:.6}
+.space-backdrop canvas,.space-vignette,.flight-toggle{display:none!important}
+.space-portfolio .nav,.space-fieldnotes .nav{background:#0a0b0ef5;border-color:#353439;backdrop-filter:blur(12px)}
+.space-portfolio .navlinks{gap:clamp(9px,1.1vw,18px)}
+.space-portfolio .navlinks a[href="/writeups/"],.space-portfolio .navlinks a[href="/system-prompts/"]{color:var(--accent);white-space:nowrap;font-weight:700}
+.space-portfolio .brand-mark{color:var(--accent);border-color:#f1c94b66;background:#17150e}
+.space-portfolio .hero{min-height:clamp(600px,83svh,900px);background:radial-gradient(ellipse at 76% 45%,#e1bf3320,transparent 53%);border-color:var(--line)}
+.space-portfolio .hero:before{background:linear-gradient(90deg,#07080a90,transparent 68%);mask-image:none}
+.space-portfolio .hero h1{font-size:clamp(57px,8vw,140px);letter-spacing:-.075em}
+.space-portfolio .hero h1 span,.space-portfolio .section-head h2 em,.space-portfolio .contact h2 em{color:var(--accent)}
+.space-portfolio .hero-scene{display:grid;place-items:center;overflow:hidden;min-height:clamp(280px,44vw,600px);background:radial-gradient(ellipse at 60% 36%,#cbb96518,transparent 61%);border:1px solid #45433d}
+.space-portfolio .hero-scene:before,.space-portfolio .hero-scene:after{display:none}
+.gotham-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gotham-art .beam{transform-origin:72% 24%;animation:signal 8s ease-in-out infinite alternate}
+.gotham-art .rain{animation:rain 2s linear infinite;opacity:.22}
+@keyframes signal{from{opacity:.55;transform:rotate(-4deg)}to{opacity:1;transform:rotate(4deg)}}@keyframes rain{to{transform:translate(-15px,32px)}}
+.space-portfolio .scene-note{z-index:2;color:#d6c98b;background:#090a0caa;padding:10px 14px}
+.space-portfolio .rail,.space-portfolio .section,.space-portfolio .section:nth-of-type(even),.space-portfolio .contact{background:#0b0d10b0;border-color:#2d2e32}
+.space-portfolio .project,.space-portfolio .evidence,.space-portfolio .expertise,.space-portfolio .cert-directory,.space-portfolio .nexus-atlas,.space-portfolio .abp-shell{background:#111318;border:1px solid #303238;box-shadow:0 12px 36px #0003;border-radius:4px;overflow:hidden}
+.space-portfolio .expertise{background:#303238;gap:1px}.space-portfolio .expert{background:#111318}
+.space-portfolio .project-art,.space-portfolio .atlas-visual{background:radial-gradient(ellipse,#24231c,#0b0d10 75%)}
+.space-portfolio .project:hover{border-color:#f1c94b88;box-shadow:0 12px 34px #0008}
+.space-portfolio .cert-card,.space-portfolio .abp-tabs button{background:#0e1014;border-color:#35363b}
+.space-portfolio .button,.space-portfolio .btn,.space-portfolio .motion-toggle,.space-portfolio .menu-toggle{border-radius:3px;background:#121318;border-color:#393a3e}
+.space-portfolio .button.primary,.space-portfolio .btn.primary{background:#f1c94b;color:#101112;border-color:#f1c94b}
+.space-portfolio .filter[aria-pressed=true],.space-portfolio .cert-filter[aria-pressed=true],.space-portfolio .atlas-buttons button[aria-pressed=true]{background:#f1c94b16;border-color:#f1c94b;color:#f1c94b}
+.space-portfolio .progress,.space-fieldnotes .progress{background:#f1c94b}
+.gotham-archives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 40px}
+.gotham-archive{display:flex;flex-direction:column;gap:14px;min-height:190px;background:linear-gradient(135deg,#17191d,#0e1013);border:1px solid #36373d;padding:clamp(18px,3vw,38px);transition:border-color .2s,transform .2s}
+.gotham-archive:hover{border-color:#f1c94b;transform:translateY(-3px)}
+.gotham-archive h3{font-size:clamp(23px,3vw,40px);letter-spacing:-.045em}.gotham-archive p{color:var(--muted)}.gotham-archive .archive-link{margin-top:auto;color:var(--accent);font-weight:700}
+html.space-publication[data-theme=dark]{--bg:#08090b;--ink:#f1f0eb;--muted:#a5a6ad;--line:#303238;--card:#111318;--accent:#f1c94b;--soft:#211e13}
+.space-fieldnotes .hero{background:radial-gradient(ellipse at 80% 30%,#bfa84b19,transparent 65%)}.space-fieldnotes .hero h1 span{color:var(--accent)}
+.space-fieldnotes .sidebar,.space-fieldnotes .entry,.space-fieldnotes .reader article,.space-fieldnotes .toc,.space-fieldnotes .stats>div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px}
+.space-fieldnotes .entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0}.space-fieldnotes .entry{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0}
+.space-fieldnotes .orbit-decoration{display:none}
+html.space-publication[data-theme=light] body.space-fieldnotes{background:#f4f1e7;color:#171717}html.space-publication[data-theme=light] .space-backdrop{display:none}html.space-publication[data-theme=light] .space-fieldnotes .nav{background:#faf7ed;color:#171717}
+@media(max-width:1280px){.space-portfolio .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:#101115;padding:18px var(--gutter);flex-wrap:wrap}.space-portfolio .navlinks.open{display:flex}.space-portfolio .menu-toggle{display:inline-flex}}
+@media(max-width:760px){.gotham-archives,.space-fieldnotes .entries{grid-template-columns:1fr}.space-portfolio .hero{min-height:0}.space-portfolio .hero-scene{min-height:300px}.space-portfolio .navlinks.open{display:flex;flex-direction:column;align-items:flex-start}.space-portfolio .navlinks a{padding:6px 0}}
+@media(prefers-reduced-motion:reduce){.gotham-art *,.gotham-archive{animation:none!important;transition:none!important}}html.motion-off .gotham-art *{animation:none!important}
+@media print{.space-backdrop,.gotham-art{display:none!important}}
