@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 460" width="800" height="460">
+<defs>
+  <radialGradient id="ink"><stop stop-color="#303133"/><stop offset="1" stop-color="#131313"/></radialGradient>
+  <linearGradient id="alloy" x2=".78" y2="1"><stop stop-color="#828282"/><stop offset=".24" stop-color="#262626"/><stop offset=".62" stop-color="#101010"/><stop offset=".95" stop-color="#575757"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#282828"/><stop offset=".016" stop-color="#bcbec3"/><stop offset=".07" stop-color="#363636"/><stop offset=".445" stop-color="#0b0b0b"/><stop offset=".5" stop-color="#686868"/><stop offset=".56" stop-color="#363636"/><stop offset=".94" stop-color="#181818"/><stop offset=".99" stop-color="#9f9f9f"/><stop offset="1" stop-color="#242424"/></linearGradient>
+  <linearGradient id="light"><stop stop-color="#ff3b00"/><stop offset=".5" stop-color="#ffac54"/><stop offset=".9" stop-color="#ff5100"/></linearGradient>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#868686"/></pattern>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+  <g id="slab" transform="scale(1 .54) rotate(45)">
+    <rect x="-140" y="-140" width="280" height="280" rx="21"/>
+  </g>
+  <g id="unit">
+    <use xlink:href="#slab" y="11" stroke="#050505" stroke-width="3"/>
+    <use xlink:href="#slab" y="10" fill="url(#edge)"/><use xlink:href="#slab" y="9" fill="url(#edge)"/><use xlink:href="#slab" y="8" fill="url(#edge)"/><use xlink:href="#slab" y="7" fill="url(#edge)"/><use xlink:href="#slab" y="6" fill="url(#edge)"/><use xlink:href="#slab" y="5" fill="url(#edge)"/><use xlink:href="#slab" y="4" fill="url(#edge)"/><use xlink:href="#slab" y="3" fill="url(#edge)"/><use xlink:href="#slab" y="2" fill="url(#edge)"/><use xlink:href="#slab" y="1" fill="url(#edge)"/>
+    <use xlink:href="#slab" stroke="#969696" stroke-width="1.65" fill="url(#alloy)"/>
+  </g>
+</defs><rect width="800" height="460" fill="url(#ink)"/><rect width="800" height="460" fill="url(#dots)" opacity=".52"/>
+<g transform="translate(400 243)">
+  <path d="M-440 238 440-238M-440-238 440 238M0-260V220" stroke="#888" stroke-width=".8" stroke-dasharray="6 7" opacity=".5"/>
+  <use xlink:href="#slab" y="105" filter="url(#glow)"/>
+  <use xlink:href="#unit" y="77"/><use xlink:href="#unit" y="61"/><use xlink:href="#unit" y="45"/><use xlink:href="#unit" y="29"/>
+  <use xlink:href="#slab" fill="#ff4400" y="4" filter="url(#glow)"/>
+  <use xlink:href="#slab" y="7" fill="url(#light)"/>
+  <use xlink:href="#slab" y="1" fill="#ff5300" stroke="#ffbe7f" stroke-width="3"/>
+  <use xlink:href="#slab" y="-4" fill="#ff6000"/>
+  <use xlink:href="#unit" y="-35"/><use xlink:href="#unit" y="-51"/><use xlink:href="#unit" y="-67"/>
+  <g transform="translate(0 -67) scale(1 .54) rotate(45)" fill="none" stroke="#c5c5c5">
+    <rect x="-128" y="-128" width="256" height="256" rx="15" opacity="0.75" stroke-width=".8"/><rect x="-124" y="-124" width="248" height="248" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-120" y="-120" width="240" height="240" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-116" y="-116" width="232" height="232" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-112" y="-112" width="224" height="224" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-108" y="-108" width="216" height="216" rx="15" opacity="0.75" stroke-width=".8"/><rect x="-104" y="-104" width="208" height="208" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-100" y="-100" width="200" height="200" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-96" y="-96" width="192" height="192" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-92" y="-92" width="184" height="184" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-88" y="-88" width="176" height="176" rx="15" opacity="0.75" stroke-width=".8"/><rect x="-84" y="-84" width="168" height="168" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-80" y="-80" width="160" height="160" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-76" y="-76" width="152" height="152" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-72" y="-72" width="144" height="144" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-68" y="-68" width="136" height="136" rx="15" opacity="0.75" stroke-width=".8"/><rect x="-64" y="-64" width="128" height="128" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-60" y="-60" width="120" height="120" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-56" y="-56" width="112" height="112" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-52" y="-52" width="104" height="104" rx="15" opacity="0.33" stroke-width=".8"/><rect x="-48" y="-48" width="96" height="96" rx="15" opacity="0.75" stroke-width=".8"/>
+    <rect x="-35" y="-35" width="70" height="70" rx="8" fill="#ff571c" stroke="#ff9d43" stroke-width="2"/>
+    <path d="M-15 0h30M0-15v30" stroke="#191919" stroke-width="4"/>
+  </g>
+</g></svg>
