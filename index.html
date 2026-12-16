@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="ink">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -8,7 +8,13 @@
       name="description"
       content="Ankush Bhadwar, CPENT-certified security researcher. Open-source engineering, AI agent security, cloud identity, and hands-on lab writeups."
     />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <script>
+      try {
+        if (localStorage.getItem('ab-theme') === 'alloy') document.documentElement.dataset.theme = 'alloy';
+        if (localStorage.getItem('ab-motion') === 'off') document.documentElement.classList.add('still');
+      } catch {}
+    </script>
     <meta property="og:title" content="Ankush Bhadwar — Security Engineer &amp; Researcher" />
     <meta
       property="og:description"
@@ -16,17 +22,18 @@
     />
     <meta property="og:url" content="https://anku0669.github.io/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://anku0669.github.io/studio/cover.jpg" />
+    <meta property="og:image" content="https://anku0669.github.io/studio/ink-cover.jpg" />
     <meta
       property="og:image:alt"
-      content="Ankush Bhadwar, security engineer and researcher, alongside a twisted metal sculpture"
+      content="Ankush Bhadwar, security engineer and researcher, against an illustrated mountain landscape"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://anku0669.github.io/" />
     <link rel="icon" href="/studio/ab.svg" />
     <link rel="preload" href="/studio/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/studio/site.css" />
-    <script type="module" src="/studio/site.js"></script>
+    <link rel="stylesheet" href="/studio/ink.css" />
+    <script type="module" src="/studio/site.js?v=ink"></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -70,6 +77,18 @@
           ></a>
         </nav>
         <div class="actions">
+          <button
+            id="theme"
+            type="button"
+            aria-label="Switch to Alloy theme"
+            title="Switch to Alloy theme"
+            hidden
+          >
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path fill="currentColor" stroke="none" d="M12 2.5a9.5 9.5 0 0 0 0 19Z" />
+            </svg>
+          </button>
           <a class="btn talk" href="#contact"
             >Let’s talk <svg class="i" aria-hidden="true"><use href="#ne" /></svg
           ></a>
@@ -78,16 +97,28 @@
           </button>
         </div>
       </div>
+      <div id="progress" aria-hidden="true"></div>
     </header>
     <main id="main">
       <section id="top" aria-labelledby="name">
+        <div class="world" aria-hidden="true">
+          <img id="landscape" alt="" fetchpriority="high" />
+          <noscript><img src="/studio/watcher.webp" alt="" /></noscript>
+          <canvas id="ink" hidden></canvas>
+          <div id="leaves"></div>
+        </div>
         <div class="wrap landing">
           <div class="hero">
             <div class="intro">
               <p class="eyebrow role">
                 <svg class="i" aria-hidden="true"><use href="#sun" /></svg> Security engineer &amp; researcher
               </p>
-              <h1 id="name">Ankush<br />Bhadwar<span>.</span></h1>
+              <h1 id="name">
+                <span class="line"><b>Ankush</b></span>
+                <span class="line"
+                  ><b>Bhadwar<span>.</span></b></span
+                >
+              </h1>
               <p class="lede">
                 I build open-source security tools and investigate how AI agents, web apps, and cloud systems
                 fail.
@@ -106,7 +137,6 @@
               <div id="art">
                 <img
                   id="poster"
-                  src="/studio/form-0.webp"
                   alt="A twisted ring of fluted metal plates with glowing orange seams"
                   fetchpriority="high"
                   width="1280"
@@ -131,12 +161,13 @@
               <time id="ist">IST</time>
             </p>
             <a class="scroll" href="#projects"><span></span> Scroll to explore</a>
-            <div class="switcher" role="group" aria-label="Sculpture controls">
+            <div class="switcher" role="group" aria-label="Artwork controls">
+              <strong id="scene-name" aria-live="polite">The Watcher</strong>
               <span class="fig" aria-live="polite"><b id="number">01</b><span></span>03</span>
-              <button type="button" class="circle" id="prev" aria-label="Previous sculpture">
+              <button type="button" class="circle" id="prev" aria-label="Previous artwork">
                 <svg class="i flip" aria-hidden="true"><use href="#right" /></svg>
               </button>
-              <button type="button" class="circle" id="next" aria-label="Next sculpture">
+              <button type="button" class="circle" id="next" aria-label="Next artwork">
                 <svg class="i" aria-hidden="true"><use href="#right" /></svg>
               </button>
               <button type="button" class="circle" id="motion" aria-label="Pause motion" hidden>
